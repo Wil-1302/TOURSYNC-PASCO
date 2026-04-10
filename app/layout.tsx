@@ -9,7 +9,7 @@ const geist = Geist({
 });
 
 export const viewport: Viewport = {
-  themeColor: "#0f172a",
+  themeColor: "#020617",
   width: "device-width",
   initialScale: 1,
   maximumScale: 1,
@@ -44,7 +44,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="es" className={`${geist.variable} h-full`}>
-      <body className="min-h-full bg-slate-50 font-sans antialiased">
+      <body className="min-h-full bg-slate-950 font-sans antialiased">
         <SwRegister />
         {children}
       </body>

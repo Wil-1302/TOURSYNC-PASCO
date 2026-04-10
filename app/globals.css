@@ -3,3 +3,115 @@
 @theme inline {
   --font-sans: var(--font-geist);
 }
+
+/* ── Keyframes ─────────────────────────────────────────────────────────────── */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px) scale(1); }
+  50%       { transform: translateY(-24px) scale(1.04); }
+}
+
+@keyframes floatSlow {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50%       { transform: translateY(-16px) rotate(3deg); }
+}
+
+@keyframes neonPulse {
+  0%, 100% { box-shadow: 0 0 20px rgba(99,102,241,0.15), 0 0 40px rgba(99,102,241,0.05); }
+  50%       { box-shadow: 0 0 30px rgba(99,102,241,0.30), 0 0 60px rgba(99,102,241,0.12); }
+}
+
+@keyframes gradientShift {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* ── Animation utilities ───────────────────────────────────────────────────── */
+.animate-fade-in   { animation: fadeInUp 0.5s ease-out forwards; }
+.animate-float     { animation: float 7s ease-in-out infinite; }
+.animate-float-slow { animation: floatSlow 10s ease-in-out infinite; }
+.animate-neon-pulse { animation: neonPulse 3s ease-in-out infinite; }
+.animate-gradient   {
+  background-size: 200% 200%;
+  animation: gradientShift 6s ease infinite;
+}
+
+.stagger-1  { animation-delay: 0.05s; opacity: 0; }
+.stagger-2  { animation-delay: 0.10s; opacity: 0; }
+.stagger-3  { animation-delay: 0.15s; opacity: 0; }
+.stagger-4  { animation-delay: 0.20s; opacity: 0; }
+.stagger-5  { animation-delay: 0.25s; opacity: 0; }
+.stagger-6  { animation-delay: 0.30s; opacity: 0; }
+.stagger-7  { animation-delay: 0.35s; opacity: 0; }
+.stagger-8  { animation-delay: 0.40s; opacity: 0; }
+.stagger-9  { animation-delay: 0.45s; opacity: 0; }
+.stagger-10 { animation-delay: 0.50s; opacity: 0; }
+
+/* ── Glassmorphism ─────────────────────────────────────────────────────────── */
+.glass {
+  background: rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255,255,255,0.06);
+}
+
+.glass-hover:hover {
+  background: rgba(255, 255, 255, 0.07);
+  border-color: rgba(255, 255, 255, 0.14);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255,255,255,0.08);
+}
+
+/* Premium glass — stronger blur + neon outline */
+.glass-premium {
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(28px) saturate(200%);
+  -webkit-backdrop-filter: blur(28px) saturate(200%);
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  box-shadow:
+    0 0 0 1px rgba(99, 102, 241, 0.12),
+    0 0 30px rgba(99, 102, 241, 0.08),
+    0 16px 48px rgba(0, 0, 0, 0.5),
+    inset 0 1px 0 rgba(255,255,255,0.07);
+}
+
+.glass-premium:hover {
+  border-color: rgba(99, 102, 241, 0.25);
+  box-shadow:
+    0 0 0 1px rgba(99, 102, 241, 0.25),
+    0 0 40px rgba(99, 102, 241, 0.15),
+    0 20px 60px rgba(0, 0, 0, 0.6),
+    inset 0 1px 0 rgba(255,255,255,0.10);
+}
+
+/* Neon glow variants */
+.glow-blue   { box-shadow: 0 0 24px rgba(59,130,246,0.35),  0 0 48px rgba(59,130,246,0.12); }
+.glow-purple { box-shadow: 0 0 24px rgba(168,85,247,0.35),  0 0 48px rgba(168,85,247,0.12); }
+.glow-emerald { box-shadow: 0 0 24px rgba(52,211,153,0.30), 0 0 48px rgba(52,211,153,0.10); }
+
+/* Input field */
+.input-glass {
+  background: rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  color: white;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.input-glass::placeholder { color: rgba(148, 163, 184, 0.5); }
+.input-glass:focus {
+  outline: none;
+  border-color: rgba(99, 102, 241, 0.5);
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.12), 0 0 16px rgba(99,102,241,0.10);
+}
+
+/* Gradient border trick */
+.gradient-border {
+  position: relative;
+  background: linear-gradient(135deg, rgba(99,102,241,0.15), rgba(168,85,247,0.15));
+  border: 1px solid rgba(139, 92, 246, 0.30);
+}

@@ -1,158 +1,216 @@
-# TourSync
+# 🌄 TOURSYNC
 
-**Plataforma SaaS para operadores turísticos con soporte offline.**
+> **Plataforma SaaS offline-first para operadores turísticos de la región Pasco, Perú.**
 
-Gestiona tours, registra visitantes y mantén la operación funcionando sin conexión. Los datos se sincronizan automáticamente con Supabase cuando vuelve la conectividad.
+TOURSYNC digitaliza la gestión de tours y el registro de visitantes en zonas de conectividad limitada como las áreas de alta montaña y selva de Pasco. Los datos se guardan localmente primero y se sincronizan con la nube cuando la conexión se restablece, garantizando cero pérdida de información en campo.
 
 ---
 
-## Stack
+## 🗺️ El problema que resuelve
+
+Los operadores turísticos de Pasco (Oxapampa, Pozuzo, Meseta del Bombón, Villa Rica) trabajan en zonas con internet intermitente o nulo. Las soluciones actuales requieren conexión constante, lo que genera pérdida de datos, errores de registro y fricción operativa.
+
+**TOURSYNC funciona sin internet.** Registra, consulta y gestiona tours en campo; todo se sincroniza automáticamente al reconectarse.
+
+---
+
+## 🛠️ Tecnologías
 
 | Capa | Tecnología |
 |---|---|
-| Framework | Next.js 16 (App Router, Turbopack) |
-| Lenguaje | TypeScript |
-| Estilos | Tailwind CSS v4 |
-| Base de datos local | Dexie (IndexedDB) |
-| Base de datos remota | Supabase (PostgreSQL) |
-| PWA | Service Worker manual |
-| Deploy | Vercel |
+| 🧠 Framework | Next.js 15 (App Router + Turbopack) |
+| 💻 Lenguaje | TypeScript |
+| 🎨 Estilos | Tailwind CSS v4 |
+| 🗄️ BD local | Dexie (IndexedDB) — offline first |
+| ☁️ BD remota | Supabase (PostgreSQL) |
+| 📱 PWA | Service Worker manual + Web Manifest |
+| 🚀 Deploy | Vercel |
 
 ---
 
-## Funcionalidades
+## ✨ Funcionalidades principales
 
-- **Dashboard con KPIs** — tours activos, visitantes hoy, estado de sincronización
-- **Modo offline** — la app funciona sin internet usando Dexie/IndexedDB
-- **PWA instalable** — manifest + service worker, funciona como app nativa
-- **Sincronización automática** — detecta reconexión y sincroniza con Supabase
-- **Indicador de sync en tiempo real** — muestra estado online/offline/pendiente/error
+| Funcionalidad | Descripción |
+|---|---|
+| 📊 **Dashboard con KPIs** | Tours activos, visitantes del día, ingresos y estado de sync |
+| 🗺️ **Mapa de rutas** | Visualización de circuitos turísticos de la región Pasco |
+| 🧳 **Gestión de tours** | Registro, detalle y control de grupos por tour |
+| 👥 **Registro de visitantes** | Alta de visitantes vinculados a un tour específico |
+| 📈 **Estadísticas** | Reportes de ocupación y tendencias por período |
+| 👤 **Perfil del operador** | Datos del negocio y configuración de cuenta |
+| 🔐 **Login** | Autenticación de operadores turísticos |
+| 📶 **Modo offline** | Operación completa sin conexión a internet |
+| 🔄 **Sincronización automática** | Detecta reconexión y sincroniza con Supabase |
+| 📱 **PWA instalable** | Funciona como app nativa en Android, iOS y desktop |
 
 ---
 
-## Variables de entorno
+## 📁 Rutas de la app
 
-Crea un archivo `.env.local` basado en `.env.example`:
+| Ruta | Descripción |
+|---|---|
+| `/` | Dashboard principal con KPIs y estado de sync |
+| `/tours` | Listado de tours y registro de visitantes |
+| `/mapa` | Mapa de circuitos turísticos de Pasco |
+| `/estadisticas` | Estadísticas y reportes de operación |
+| `/perfil` | Perfil del operador y configuración |
+| `/login` | Autenticación de acceso |
+| `/offline` | Página de respaldo cuando no hay conexión |
+
+---
+
+## 🖼️ Capturas sugeridas
+
+| Vista | Descripción |
+|---|---|
+| `Dashboard` | KPIs principales con indicador de sync en tiempo real |
+| `Tours` | Lista de tours activos con botón de registro de visitantes |
+| `Mapa` | Circuitos turísticos de Oxapampa, Pozuzo y Villa Rica |
+| `Estadísticas` | Gráficas de visitantes y ocupación mensual |
+| `Offline` | Pantalla de modo sin conexión con estado local |
+
+> _Agrega capturas de pantalla reales una vez desplegado en Vercel._
+
+---
+
+## 🚀 Correr localmente
+
+### 1. Clonar el repositorio
+
+```bash
+git clone https://github.com/Wil-1302/TOURSYNC.git
+cd TOURSYNC
+```
+
+### 2. Instalar dependencias
+
+```bash
+npm install
+```
+
+### 3. Configurar variables de entorno
 
 ```bash
 cp .env.example .env.local
 ```
 
-| Variable | Descripción |
-|---|---|
-| `NEXT_PUBLIC_SUPABASE_URL` | URL del proyecto Supabase |
-| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Clave anon pública de Supabase |
-| `SUPABASE_SERVICE_ROLE_KEY` | Clave de servicio (solo server-side) |
-| `NEXT_PUBLIC_APP_URL` | URL pública de la app |
+Edita `.env.local` con tus credenciales de Supabase:
 
----
+```env
+NEXT_PUBLIC_SUPABASE_URL=https://tu-proyecto.supabase.co
+NEXT_PUBLIC_SUPABASE_ANON_KEY=tu-anon-key
+SUPABASE_SERVICE_ROLE_KEY=tu-service-role-key
+NEXT_PUBLIC_APP_URL=http://localhost:3000
+```
 
-## Desarrollo local
+### 4. Iniciar servidor de desarrollo
 
 ```bash
-# Instalar dependencias
-npm install
-
-# Iniciar servidor de desarrollo
 npm run dev
 # → http://localhost:3000
+```
 
-# Build de producción
-npm run build
+### Otros comandos
 
-# Iniciar en modo producción
-npm start
+```bash
+npm run build   # Build de producción
+npm start       # Servidor de producción
+npm run lint    # Linter ESLint
 ```
 
 ---
 
-## Estructura del proyecto
+## ☁️ Deploy en Vercel
+
+### 1. Subir a GitHub
+
+```bash
+git add .
+git commit -m "feat: initial deploy"
+git push origin main
+```
+
+### 2. Importar en Vercel
+
+1. Ve a [vercel.com/new](https://vercel.com/new)
+2. Selecciona el repositorio **TOURSYNC**
+3. Framework detectado automáticamente: **Next.js**
+4. Agrega las variables de entorno:
+   - `NEXT_PUBLIC_SUPABASE_URL`
+   - `NEXT_PUBLIC_SUPABASE_ANON_KEY`
+   - `SUPABASE_SERVICE_ROLE_KEY`
+   - `NEXT_PUBLIC_APP_URL`
+5. Clic en **Deploy** ✅
+
+### 3. Configurar Supabase
+
+1. Crea un proyecto en [supabase.com](https://supabase.com)
+2. Ve a **Settings → API** y copia la URL y anon key
+3. Pégalas en las variables de entorno de Vercel
+4. Cada push a `main` genera un deploy automático
+
+---
+
+## 📂 Estructura del proyecto
 
 ```
-toursync/
+TOURSYNC/
 ├── app/
-│   ├── layout.tsx          # Root layout + metadata SEO + SW registration
-│   ├── page.tsx            # Dashboard principal con KPIs
-│   └── offline/
-│       └── page.tsx        # Página sin conexión
-├── components/
-│   ├── KPICard.tsx         # Tarjeta de métrica reutilizable
-│   ├── SyncIndicator.tsx   # Indicador de estado de sincronización
-│   └── ServiceWorkerRegister.tsx
-├── lib/
-│   └── supabase.ts         # Cliente Supabase configurado
-├── offline/
-│   └── db.ts               # Base de datos local Dexie
-├── types/
-│   └── index.ts            # Tipos globales (Tour, Visitor, KPIData)
+│   ├── components/
+│   │   └── Nav.tsx              # Navegación principal
+│   ├── estadisticas/
+│   │   └── page.tsx             # Reportes y estadísticas
+│   ├── login/
+│   │   └── page.tsx             # Autenticación
+│   ├── mapa/
+│   │   └── page.tsx             # Mapa de circuitos turísticos
+│   ├── offline/
+│   │   └── page.tsx             # Fallback sin conexión
+│   ├── perfil/
+│   │   └── page.tsx             # Perfil del operador
+│   ├── tours/
+│   │   └── page.tsx             # Gestión de tours
+│   ├── globals.css              # Estilos globales
+│   ├── layout.tsx               # Root layout + metadata + SW
+│   └── page.tsx                 # Dashboard
 ├── public/
-│   ├── manifest.json       # PWA manifest
-│   ├── sw.js               # Service Worker
-│   └── icons/
-│       ├── icon-192x192.png
-│       └── icon-512x512.png
-├── .env.example
+│   ├── manifest.json            # PWA manifest
+│   └── sw.js                    # Service Worker
+├── db.ts                        # Dexie (IndexedDB) — BD local
+├── supabase.ts                  # Cliente Supabase
+├── types.ts                     # Tipos globales (Tour, Visitor, KPIData)
+├── .env.example                 # Plantilla de variables de entorno
 └── next.config.ts
 ```
 
 ---
 
-## Deploy en Vercel
+## 📱 Instalar como PWA
 
-### 1. Subir a GitHub
+La app es instalable directamente desde el navegador:
 
-```bash
-git init
-git add .
-git commit -m "feat: initial TourSync MVP"
-git remote add origin https://github.com/tu-usuario/toursync.git
-git push -u origin main
-```
+- **Chrome / Edge (Desktop):** ícono de instalación en la barra de direcciones
+- **Android:** banner automático de instalación
+- **Safari (iOS):** Compartir → Añadir a pantalla de inicio
 
-### 2. Conectar con Vercel
-
-1. Ve a [vercel.com/new](https://vercel.com/new)
-2. Importa el repositorio de GitHub
-3. Framework: **Next.js** (detectado automáticamente)
-4. Agrega las variables de entorno:
-   - `NEXT_PUBLIC_SUPABASE_URL`
-   - `NEXT_PUBLIC_SUPABASE_ANON_KEY`
-5. Clic en **Deploy**
-
-### 3. Configurar Supabase
-
-1. Crea un proyecto en [supabase.com](https://supabase.com)
-2. Copia la URL y la anon key desde **Settings → API**
-3. Pégalas en las variables de entorno de Vercel
-
-### 4. Deploy continuo
-
-Cada push a `main` desencadena un deploy automático en Vercel.
+El service worker cachea el shell de la app y sirve `/offline` cuando no hay conexión a internet.
 
 ---
 
-## PWA — Instalación
+## 👥 Equipo
 
-La app es instalable desde el navegador:
+Desarrollado como proyecto de entrega final para la región **Pasco, Perú**.
 
-- **Chrome/Edge**: ícono de instalación en la barra de direcciones
-- **Safari (iOS)**: Compartir → Añadir a pantalla de inicio
-- **Android**: Banner de instalación automático
-
-El service worker cachea el app shell y sirve la página `/offline` cuando no hay conexión.
-
----
-
-## Screenshots
-
-> _Agrega capturas de pantalla aquí una vez desplegado._
-
-| Dashboard | Offline |
+| Rol | Nombre |
 |---|---|
-| _(screenshot)_ | _(screenshot)_ |
+| 💻 Desarrollador | Wil-1302 |
 
 ---
 
-## Licencia
+## 📄 Licencia
 
-MIT
+MIT — libre uso, modificación y distribución.
+
+---
+
+> _TOURSYNC — Digitaliza el turismo de montaña y selva. Sin internet, sin excusas._ 🏔️
